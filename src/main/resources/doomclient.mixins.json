@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.doomclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["GameRendererMixin", "TitleScreenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
