@@ -1,0 +1,13 @@
+body { margin: 0; background: #080B09; color: #F1F5F2; font-family: 'Segoe UI', sans-serif; }
+main { max-width: 760px; margin: auto; padding: 24px; }
+h1 { margin: 0; color: #C9A227; letter-spacing: 8px; }
+.tag { color: #00E676; letter-spacing: 3px; }
+section { background: #151E19; border: 1px solid #C9A22766; padding: 16px; margin-top: 16px; }
+button { background: #101713; color: #F1F5F2; border: 1px solid #006B3C; padding: 8px 14px; margin: 4px; cursor: pointer; }
+button:hover { box-shadow: 0 0 10px #00E67688; }
+button:disabled { opacity: .5; }
+.play { background: #00E676; color: #080B09; font-weight: bold; padding: 8px 48px; }
+label { display: block; }
+input { width: 100%; accent-color: #00E676; }
+.mod { display: flex; align-items: center; border-top: 1px solid #006B3C55; }
+.mod span { flex: 1; overflow-wrap: anywhere; }
