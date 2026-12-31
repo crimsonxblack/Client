@@ -15,6 +15,7 @@ public class DoomClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Config.load();
+        Layout.load();
         KeyBinding.Category category = KeyBinding.Category.create(Identifier.of("doomclient", "main"));
         KeyBinding menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.doomclient.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, category));

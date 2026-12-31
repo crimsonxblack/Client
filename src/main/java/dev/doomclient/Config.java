@@ -14,7 +14,8 @@ public class Config {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("doomclient.json");
 
     static {
-        for (String name : new String[]{"FPS", "Coordinates", "Ping", "Keystrokes", "Armor", "Toggle Sprint"}) {
+        for (String name : new String[]{"FPS", "Coordinates", "Ping", "Keystrokes", "Armor", "Toggle Sprint",
+                "CPS", "Direction", "Effects", "Play Time"}) {
             FEATURES.put(name, true);
         }
     }

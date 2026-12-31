@@ -12,30 +12,33 @@ public class DoomScreen extends Screen {
 
     @Override
     protected void init() {
-        int y = 50;
+        int i = 0;
         for (String name : Config.FEATURES.keySet()) {
             addDrawableChild(ButtonWidget.builder(label(name), button -> {
                 Config.FEATURES.put(name, !Config.on(name));
                 button.setMessage(label(name));
                 Config.save();
-            }).dimensions(width / 2 - 80, y, 160, 20).build());
-            y += 24;
+            }).dimensions(width / 2 - 154 + (i % 2) * 158, 50 + (i / 2) * 24, 150, 20).build());
+            i++;
         }
+        addDrawableChild(ButtonWidget.builder(Text.literal("§6Edit HUD layout"), b -> client.setScreen(new HudEditorScreen()))
+                .dimensions(width / 2 - 75, 56 + ((i + 1) / 2) * 24, 150, 20).build());
     }
 
     private static Text label(String name) {
-        return Text.literal(name + (Config.on(name) ? "  §cON" : "  §8OFF"));
+        return Text.literal(name + (Config.on(name) ? "  §aON" : "  §8OFF"));
     }
 
     @Override
     public void renderBackground(DrawContext ctx, int mouseX, int mouseY, float delta) {
-        ctx.fillGradient(0, 0, width, height, 0xE0080000, 0xE0601005);
+        ctx.fillGradient(0, 0, width, height, 0xF0080B09, 0xF0101713);
     }
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
-        ctx.drawCenteredTextWithShadow(textRenderer, title, width / 2, 24, Hud.ORANGE);
+        ctx.drawCenteredTextWithShadow(textRenderer, title, width / 2, 16, Hud.ORANGE);
+        ctx.drawCenteredTextWithShadow(textRenderer, "VICTORY IS INEVITABLE.", width / 2, 30, Hud.EMERALD);
     }
 
     @Override
